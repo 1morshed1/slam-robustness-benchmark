@@ -1,0 +1,16 @@
+# MonoGS P0 bring-up (AUTONOMY §3 task 6, one session max). RGB-D mode, upstream configs.
+# Gate: upstream keyframe ATE on fr1/desk near the paper's RGB-D 1.5 cm, sane all-frame evo ATE.
+# Run with: --wait-gpu --idle-baseline-s 10 --store store/p0_monogs.sqlite --out-root runs/p0_monogs
+
+hardware_tier: office_rig
+
+systems:
+  - monogs
+
+sequences:
+  - [tum, rgbd_dataset_freiburg1_desk, rgbd]
+
+corruptions: []
+repeats: 9
+power_modes: [default]
+include_clean_control: true

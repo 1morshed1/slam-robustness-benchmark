@@ -1,0 +1,24 @@
+# MASt3R-SLAM (GFM family) on the fr1/desk RGB corruption grid. Monocular RGB: depth corruptions
+# are n/a by construction. MASt3R-SLAM is deterministic, so the run-to-run spread comes from 5
+# corruption realisations (repeat r reads sevN_v{r % 5}; v0 = the sevN the other systems saw).
+# The 5 clean controls are identical runs and double as the P0 + determinism check.
+# GPU-1 is shared: accuracy only (energy rows with idle > 45 W are excluded by the report).
+# Run with: --idle-baseline-s 10 --store store/p3_mast3r_rgb.sqlite --out-root runs/p3_mast3r_rgb
+
+hardware_tier: office_rig
+
+systems:
+  - mast3r_slam
+
+sequences:
+  - [tum, rgbd_dataset_freiburg1_desk, rgbd]
+
+corruptions:
+  - gaussian-noise
+  - jpeg-compression
+  - defocus-blur
+severities: [1, 3, 5]
+repeats: 5
+corruption_variants: 5
+power_modes: [default]
+include_clean_control: true

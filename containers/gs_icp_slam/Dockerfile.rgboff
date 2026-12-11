@@ -1,0 +1,6 @@
+# Photometric-off ablation image: GS-ICP with the mapper's RGB loss weight env-controlled.
+# Build: DOCKER_BUILDKIT=0 docker build -f Dockerfile.rgboff -t harness/gs_icp_slam:x86-rgboff containers/gs_icp_slam
+FROM harness/gs_icp_slam:x86
+COPY patch_rgb_loss.py /tmp/
+RUN python3 /tmp/patch_rgb_loss.py \
+    && python3 -c "import ast; ast.parse(open('/opt/GS_ICP_SLAM/mp_Mapper.py').read())"

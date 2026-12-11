@@ -1,0 +1,143 @@
+% Related-work references for the gs-slam robustness benchmark paper.
+% Assembled 2026-10-24 from a paper-search novelty pass. Author lists and IDs
+% verified against arXiv / OpenAlex; venues for very recent (2026) entries are
+% best-effort from DOIs — confirm page/volume before camera-ready.
+
+% --- Single-degradation GS-SLAM robustness methods ---
+
+@article{wang2024mba,
+  title        = {{MBA-SLAM}: Motion Blur Aware Gaussian Splatting {SLAM}},
+  author       = {Wang, Peng and Zhao, Lingzhe and Zhang, Yin and Zhao, Shiyu and Liu, Peidong},
+  journal      = {arXiv preprint arXiv:2411.08279},
+  year         = {2024},
+  eprint       = {2411.08279},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CV},
+  url          = {https://arxiv.org/abs/2411.08279}
+}
+
+@inproceedings{hu2026motiongs,
+  title        = {{MotionGS-SLAM}: Event-Modulated Gaussian Splatting for Motion-Blur Robust {SLAM}},
+  author       = {Hu, Zhiqiang and Huang, Shouren and Ishikawa, Masatoshi},
+  booktitle    = {IEEE International Conference on Robotics and Automation (ICRA)},
+  year         = {2026},
+  doi          = {10.1109/ICRA57385.2026.11695697},
+  note         = {Paper/authors confirmed via arXiv 2608.15024; ICRA 2026 venue and DOI not independently confirmed (2026-10-28)},
+  eprint       = {2608.15024},
+  archivePrefix= {arXiv}
+}
+
+@article{chen2026endomd,
+  title        = {{EndoMD-SLAM}: Endoscopic Gaussian Splatting {SLAM} under Optical Degradation
+                  with Memory and Static-Transient Decomposition},
+  author       = {Chen, Nuo and Ni, Kangqi and Liu, Lulin and Ivatury, Srinivas Joga and
+                  Ding, Ying and Alambeigi, Farshid and Chen, Tianlong and Fan, Zhiwen},
+  journal      = {arXiv preprint arXiv:2608.08949},
+  year         = {2026},
+  eprint       = {2608.08949},
+  archivePrefix= {arXiv},
+  url          = {https://arxiv.org/abs/2608.08949}
+}
+
+@article{soares2025var,
+  title        = {{VAR-SLAM}: Visual Adaptive and Robust {SLAM} for Dynamic Environments},
+  author       = {Soares, Jo{\~a}o Carlos Virgolino and Abati, Gabriel Fischer and Semini, Claudio},
+  journal      = {arXiv preprint arXiv:2510.16205},
+  year         = {2025},
+  eprint       = {2510.16205},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.RO},
+  url          = {https://arxiv.org/abs/2510.16205}
+}
+
+% REMOVED 2026-10-28 — existence unconfirmed: no index record for this DOI and no paper with this
+% title/authors found in two independent searches (2026-10-24, 2026-10-28). Kept for history.
+% @article{qin2026as,
+%   title        = {{AS-SLAM}: Multi-Source Saliency Modeling and Saliency-Weighted Optimization
+%                   for Robust Visual {SLAM}},
+%   author       = {Qin, Yuxin and Liu, Junliang and Wang, Xianguang and Chen, Lianglong and
+%                   Liu, Zhaoyang and Chen, Yu},
+%   journal      = {Engineering Research Express},
+%   year         = {2026},
+%   doi          = {10.1088/2631-8695/ae86b3}
+% }
+
+% --- Corruption-severity benchmarks (vision + range-sensing SLAM analogues) ---
+
+@inproceedings{hendrycks2019benchmarking,
+  title        = {Benchmarking Neural Network Robustness to Common Corruptions and Perturbations},
+  author       = {Hendrycks, Dan and Dietterich, Thomas G.},
+  booktitle    = {International Conference on Learning Representations (ICLR)},
+  year         = {2019},
+  eprint       = {1807.01697},
+  archivePrefix= {arXiv}
+}
+
+@article{yi2021benchmarking,
+  title        = {Benchmarking the Robustness of Spatial-Temporal Models Against Corruptions},
+  author       = {Yi, Chenyu and Yang, Siyuan and Li, Haoliang and Tan, Yap-Peng and Kot, Alex},
+  journal      = {Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks},
+  year         = {2021},
+  eprint       = {2110.06513},
+  archivePrefix= {arXiv}
+}
+
+@article{yan2023benchmarking,
+  title        = {Benchmarking the Robustness of {LiDAR} Semantic Segmentation Models},
+  author       = {Yan, Xu and Zheng, Chaoda and Xue, Ying and Li, Zhen and Cui, Shuguang and Dai, Dengxin},
+  journal      = {International Journal of Computer Vision (IJCV)},
+  year         = {2024},
+  note         = {Introduces SemanticKITTI-C},
+  eprint       = {2301.00970},
+  archivePrefix= {arXiv}
+}
+
+@article{koudjofelix2025sensor,
+  title        = {A Sensor-Aware Phenomenological Framework for Lidar Degradation Simulation
+                  and {SLAM} Robustness Evaluation},
+  author       = {{Doumegna Mawuto Koudjo Felix} and Yu, Xianjia and Zou, Zhuo and Westerlund, Tomi},
+  journal      = {arXiv preprint arXiv:2512.08653},
+  year         = {2025},
+  eprint       = {2512.08653},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.RO},
+  url          = {https://arxiv.org/abs/2512.08653}
+}
+
+% --- Cross-family SLAM evaluation and component attribution ---
+
+@article{ye2019characterizing,
+  title        = {Characterizing {SLAM} Benchmarks and Methods for the Robust Perception Age},
+  author       = {Ye, Wenkai and Zhao, Yipu and Vela, Patricio A.},
+  journal      = {arXiv preprint arXiv:1905.07808},
+  year         = {2019},
+  eprint       = {1905.07808},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.RO},
+  url          = {https://arxiv.org/abs/1905.07808}
+}
+
+@article{schmidt2024nerf,
+  title        = {{NeRF} and Gaussian Splatting {SLAM} in the Wild},
+  author       = {Schmidt, Fabian and Enzweiler, Markus and Valada, Abhinav},
+  journal      = {arXiv preprint arXiv:2412.03263},
+  year         = {2024},
+  eprint       = {2412.03263},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.RO},
+  note         = {Code: https://github.com/iis-esslingen/nerf-3dgs-benchmark},
+  url          = {https://arxiv.org/abs/2412.03263}
+}
+
+% --- Energy / efficiency of GS-SLAM on constrained hardware ---
+
+@inproceedings{wang2025react3d,
+  title        = {{REACT3D}: Real-time Edge Accelerator for Incremental Training in {3D}
+                  Gaussian Splatting based {SLAM} Systems},
+  author       = {Wang, Hongyi and Zhu, Zhenhua and Zhao, Tianchen and Xiang, Yunfei and
+                  Wang, Zehao and Yu, Jincheng and Yang, Huazhong and Xie, Yuan and Wang, Yu},
+  booktitle    = {Proceedings of the 58th IEEE/ACM International Symposium on Microarchitecture (MICRO)},
+  year         = {2025},
+  note         = {Venue verified 2026-10-24 against the authors' HKUST publication pages (MICRO 2025, not ICCAD)},
+  doi          = {10.1145/3725843.3756109}
+}

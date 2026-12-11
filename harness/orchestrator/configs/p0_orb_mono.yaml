@@ -1,0 +1,17 @@
+# Monocular ORB-SLAM3 P0 (docs/headline-hardening-task.md §1). Clean fr1/desk, per-frame Sim3 ATE.
+# Gate: parity with published mono ORB-SLAM3 on fr1/desk (keyframe ATE ~1.5–2 cm); late or
+# failed initialisation is an outcome, not a bug.
+# Run with: --idle-baseline-s 10 --store store/p0_orb_mono.sqlite --out-root runs/p0_orb_mono
+
+hardware_tier: office_rig
+
+systems:
+  - orb_slam3_mono
+
+sequences:
+  - [tum, rgbd_dataset_freiburg1_desk, rgbd]
+
+corruptions: []
+repeats: 5
+power_modes: [default]
+include_clean_control: true

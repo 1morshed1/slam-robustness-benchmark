@@ -1,0 +1,71 @@
+# MonoGS (x86 office rig, RTX PRO 6000 Blackwell sm_120).
+# Upstream ships CUDA 11.6 / torch 1.12, which has no sm_120 kernels; we mirror the GS-ICP
+# image (CUDA 12.8 + torch 2.7.1 cu128) and pin numpy<2 (upstream uses np.unicode_).
+FROM nvidia/cuda:12.8.1-devel-ubuntu22.04
+
+ARG MONOGS_COMMIT=6c9254c319d8bff5caeef65259e6bb0941a9b9f6
+ENV DEBIAN_FRONTEND=noninteractive \
+    TORCH_CUDA_ARCH_LIST="12.0" \
+    MPLBACKEND=Agg \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        git ca-certificates build-essential cmake ninja-build \
+        python3 python3-dev python3-pip \
+        libpcl-dev libeigen3-dev \
+        libgl1 libegl1 libgomp1 libglib2.0-0 libx11-6 libxrender1 libusb-1.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip3 install --no-cache-dir --upgrade pip setuptools wheel \
+    && pip3 install --no-cache-dir torch==2.7.1 torchvision==0.22.1 \
+        --index-url https://download.pytorch.org/whl/cu128 \
+    && pip3 install --no-cache-dir \
+        numpy==1.26.4 \
+        opencv-contrib-python-headless==4.10.0.84 \
+        open3d==0.18.0 \
+        scipy==1.13.1 \
+        tqdm \
+        torchmetrics==1.4.3 \
+        plyfile==1.0.3 \
+        rerun-sdk==0.18.2 \
+        matplotlib==3.9.2 \
+    && python3 -c "import numpy; assert numpy.__version__.startswith('1.26'), numpy.__version__"
+
+RUN pip3 install --no-cache-dir \
+        munch trimesh evo==1.11.0 imgviz PyOpenGL glfw PyGLM wandb lpips rich \
+        numpy==1.26.4 \
+    && python3 -c "import numpy; assert numpy.__version__.startswith('1.26'), numpy.__version__"
+
+WORKDIR /opt
+RUN for i in 1 2 3 4 5; do \
+        rm -rf MonoGS && \
+        git clone https://github.com/muskie82/MonoGS.git && \
+        cd MonoGS && git checkout "${MONOGS_COMMIT}" && \
+        git submodule update --init --recursive && break; \
+        cd /opt; echo "clone attempt $i failed"; sleep 10; \
+    done \
+    && test -f /opt/MonoGS/submodules/diff-gaussian-rasterization/third_party/glm/glm/glm.hpp
+
+WORKDIR /opt/MonoGS
+RUN grep -q '<cfloat>' submodules/simple-knn/simple_knn.cu \
+        || sed -i '1i #include <cfloat>' submodules/simple-knn/simple_knn.cu \
+    && MAX_JOBS=16 pip3 install --no-cache-dir --no-build-isolation \
+        ./submodules/diff-gaussian-rasterization ./submodules/simple-knn \
+    && python3 -c "import torch, diff_gaussian_rasterization, simple_knn._C"
+
+# Bake LPIPS weights so runs need no network.
+RUN python3 -c "import lpips; lpips.LPIPS(net='alex')" \
+    && python3 -c "from torchmetrics.image.lpip import LearnedPerceptualImagePatchSimilarity as L; L(net_type='alex', normalize=True)"
+
+COPY patch_monogs.py /tmp/
+RUN python3 /tmp/patch_monogs.py \
+    && python3 -c "import ast; [ast.parse(open(f'/opt/MonoGS/{f}').read()) for f in ('slam.py', 'utils/dataset.py')]"
+
+# evo defaults to the TkAgg plot backend (no tkinter here); the crash in the final ATE
+# plot kills the frontend before the trajectory is written and leaves the backend hanging.
+RUN evo_config set plot_backend Agg
+
+COPY commit.lock /opt/commit.lock
+COPY entrypoint.sh /opt/entrypoint.sh
+RUN chmod +x /opt/entrypoint.sh
+ENTRYPOINT ["/opt/entrypoint.sh"]

@@ -1,0 +1,19 @@
+# MASt3R-SLAM on fr2/fr3, deterministic inputs (clean, defocus-blur): the system is
+# deterministic and so is the corruption, so repeats would be copies. One run per cell.
+# Run with: --idle-baseline-s 10 --store store/p3_mast3r_fr23.sqlite --out-root runs/p3_mast3r_fr23
+
+hardware_tier: office_rig
+
+systems:
+  - mast3r_slam
+
+sequences:
+  - [tum, rgbd_dataset_freiburg2_xyz, rgbd]
+  - [tum, rgbd_dataset_freiburg3_long_office_household, rgbd]
+
+corruptions:
+  - defocus-blur
+severities: [3, 5]
+repeats: 1
+power_modes: [default]
+include_clean_control: true

@@ -1,0 +1,31 @@
+# Smoke config: smallest matrix that exercises the whole pipeline on the office rig.
+# One classical system, one RGB-D sequence, three corruptions at coarse severity.
+# Fill dataset paths once loaders land (plan §5). hardware_tier=office_rig → nvidia-smi
+# (coarse GPU-only context, NOT edge energy — see plan §4A).
+
+hardware_tier: office_rig
+
+systems:
+  - orb_slam3
+
+# (dataset, sequence, modality)
+sequences:
+  - [tum, rgbd_dataset_freiburg1_desk, rgbd]
+
+corruptions:
+  - gaussian-noise
+  - jpeg-compression
+  - defocus-blur
+
+severities: [1, 3, 5]        # coarse grid
+fine_severities: [1, 2, 3, 4, 5]
+fine_subset_systems: []      # none get the fine grid in the smoke test
+
+repeats: 10                  # clean fr1/desk is multi-modal for ORB trackers; 2 was underpowered
+power_modes: [default]
+# Pinned CPU threading (recorded in each manifest's container_env). GS-ICP's G-ICP tracker
+# is CPU-bound: 48 host threads → ~5 FPS, 16 → 30 FPS (paper rig 8C/16T). On the Orin Nano
+# (6 cores) this must be ≤6 and swept.
+cpu_threads:
+  gs_icp_slam: 16
+include_clean_control: true

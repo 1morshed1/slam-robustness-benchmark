@@ -1,0 +1,22 @@
+# MASt3R-SLAM on fr2/xyz and fr3/long_office_household: gaussian-noise (the only stochastic RGB
+# corruption) at sev 3/5, 5 corruption realisations each (deterministic system).
+# Clean and defocus-blur are deterministic inputs, so they get one run: p3_mast3r_fr23_det.yaml
+# (same store).
+# Run with: --idle-baseline-s 10 --store store/p3_mast3r_fr23.sqlite --out-root runs/p3_mast3r_fr23
+
+hardware_tier: office_rig
+
+systems:
+  - mast3r_slam
+
+sequences:
+  - [tum, rgbd_dataset_freiburg2_xyz, rgbd]
+  - [tum, rgbd_dataset_freiburg3_long_office_household, rgbd]
+
+corruptions:
+  - gaussian-noise
+severities: [3, 5]
+repeats: 5
+corruption_variants: 5
+power_modes: [default]
+include_clean_control: false

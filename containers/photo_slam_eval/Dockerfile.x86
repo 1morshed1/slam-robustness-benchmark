@@ -1,0 +1,30 @@
+# Official Photo-SLAM-eval (render final map at every tracked frame vs undistorted GT;
+# PSNR/SSIM/LPIPS). Separate image so the SUT image stays unchanged.
+FROM harness/photo_slam:x86
+
+ARG EVAL_COMMIT=1356f02
+ARG GLM_COMMIT=5c46b9c07008ae65cb81ab79cd677ecc1934b903
+
+RUN pip3 install --no-cache-dir \
+        evo scipy scikit-image lpips pillow tqdm plyfile pytorch_msssim \
+        opencv-python-headless pyyaml
+
+WORKDIR /opt
+RUN git clone https://github.com/HuajianUP/Photo-SLAM-eval.git \
+    && cd Photo-SLAM-eval && git checkout "${EVAL_COMMIT}" \
+    && rm -rf submodules/diff-gaussian-rasterization/third_party/glm \
+    && git clone https://github.com/g-truc/glm.git submodules/diff-gaussian-rasterization/third_party/glm \
+    && git -C submodules/diff-gaussian-rasterization/third_party/glm checkout "${GLM_COMMIT}" \
+    # Newer CUDA: FLT_MAX needs <cfloat> in simple-knn
+    && sed -i '1i #include <cfloat>' submodules/simple-knn/simple_knn.cu \
+    # NumPy 2 removed np.unicode_ (np.str_ is the same type)
+    && sed -i 's/np\.unicode_/np.str_/g' run.py onekey.py utils.py \
+    && pip3 install --no-cache-dir --no-build-isolation \
+        ./submodules/diff-gaussian-rasterization ./submodules/simple-knn \
+    && python3 -c "import diff_gaussian_rasterization, simple_knn._C"
+
+# LPIPS fetches AlexNet weights on first use; bake them in.
+RUN python3 -c "import lpips; lpips.LPIPS(net='alex', version='0.1')"
+
+WORKDIR /opt/Photo-SLAM-eval
+ENTRYPOINT []

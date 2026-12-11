@@ -1,0 +1,31 @@
+# P3 smoke robustness for the two GS systems on fr1/desk — same grid ORB-SLAM3 ran in
+# smoke.yaml. Clean controls come from p2_clean (same harness, idle GPU-1).
+# Energy = nvidia-smi GPU-1 rail only (context, not edge energy).
+# Run with: --wait-gpu --idle-baseline-s 10 --store store/p3_smoke_gs.sqlite --out-root runs/p3_smoke_gs
+
+hardware_tier: office_rig
+
+systems:
+  - photo_slam
+  - gs_icp_slam
+
+sequences:
+  - [tum, rgbd_dataset_freiburg1_desk, rgbd]
+
+corruptions:
+  - gaussian-noise
+  - jpeg-compression
+  - defocus-blur
+
+severities: [1, 3, 5]
+fine_subset_systems: []
+repeats: 10
+power_modes: [default]
+include_clean_control: false
+
+cpu_threads:
+  gs_icp_slam: 16
+
+container_env:
+  gs_icp_slam:
+    GSICP_SKIP_EVAL: "1"

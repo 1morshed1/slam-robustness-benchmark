@@ -1,0 +1,8 @@
+# Monocular control for MASt3R-SLAM: the RGB-D image plus a per-frame mono trajectory writer.
+# Kept as a separate tag so the RGB-D runs keep the exact binaries they were measured with.
+# Build: docker build --load -f Dockerfile.mono -t harness/orb_slam3:x86-mono .
+FROM harness/orb_slam3:x86
+COPY patch_mono.py /tmp/patch_mono.py
+RUN python3 /tmp/patch_mono.py \
+    && cd /opt/ORB_SLAM3/build && make -j8 ORB_SLAM3 mono_tum \
+    && ls -la /opt/ORB_SLAM3/Examples/Monocular/mono_tum

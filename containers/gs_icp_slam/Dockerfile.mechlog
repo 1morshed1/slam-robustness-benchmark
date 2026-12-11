@@ -1,0 +1,6 @@
+# Mediator-logging image: default GS-ICP plus GSICP_MECH_LOG-gated residual logging (off by default).
+# Build: DOCKER_BUILDKIT=0 docker build -f Dockerfile.mechlog -t harness/gs_icp_slam:x86-mechlog containers/gs_icp_slam
+FROM harness/gs_icp_slam:x86
+COPY patch_mech_log.py /tmp/
+RUN python3 /tmp/patch_mech_log.py \
+    && python3 -c "import ast; [ast.parse(open(f'/opt/GS_ICP_SLAM/{f}').read()) for f in ('mp_Tracker.py', 'mp_Mapper.py')]"

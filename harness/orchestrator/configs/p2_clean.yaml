@@ -1,0 +1,28 @@
+# P2 clean baseline (office rig): the three P0-passed systems on clean fr1/desk.
+# Energy here is nvidia-smi GPU-1 rail only (context, NOT edge energy — plan §4A, contract #6);
+# CPU power is unavailable on this host, so CPU-only systems (ORB-SLAM3) read ≈ idle GPU.
+# Run with: --wait-gpu --idle-baseline-s 10 --store store/p2_clean.sqlite --out-root runs/p2_clean
+
+hardware_tier: office_rig
+
+systems:
+  - orb_slam3
+  - photo_slam
+  - gs_icp_slam
+
+sequences:
+  - [tum, rgbd_dataset_freiburg1_desk, rgbd]
+
+corruptions: []
+repeats: 10
+power_modes: [default]
+include_clean_control: true
+
+cpu_threads:
+  gs_icp_slam: 16
+
+# Energy windows must hold SLAM only: GS-ICP otherwise renders all frames + LPIPS before
+# exiting (~13 s GPU-heavy). Render metrics come from the P0 runs instead.
+container_env:
+  gs_icp_slam:
+    GSICP_SKIP_EVAL: "1"

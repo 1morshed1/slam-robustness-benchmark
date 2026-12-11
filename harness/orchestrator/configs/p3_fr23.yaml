@@ -1,0 +1,35 @@
+# Reduced robustness grid on fr2/xyz and fr3/long_office_household: answers "is the mirror image
+# an fr1/desk artefact?". Only the corruptions that produced failures on fr1/desk, at sev 3/5;
+# 5 repeats (vs 10 on fr1/desk) to keep it to ~15 GPU-hours. The clean control checks that the
+# shared GPU-1 (co-tenant at high util) does not shift accuracy against p2_clean_multiseq.
+# Accuracy only (energy rows with idle > 45 W are excluded by the report).
+# Run with: --idle-baseline-s 10 --store store/p3_fr23.sqlite --out-root runs/p3_fr23
+
+hardware_tier: office_rig
+
+systems:
+  - orb_slam3
+  - photo_slam
+  - gs_icp_slam
+
+sequences:
+  - [tum, rgbd_dataset_freiburg2_xyz, rgbd]
+  - [tum, rgbd_dataset_freiburg3_long_office_household, rgbd]
+
+corruptions:
+  - gaussian-noise
+  - defocus-blur
+  - depth-noise
+  - depth-quantization
+  - depth-holes
+severities: [3, 5]
+repeats: 5
+power_modes: [default]
+include_clean_control: true
+
+cpu_threads:
+  gs_icp_slam: 16
+
+container_env:
+  gs_icp_slam:
+    GSICP_SKIP_EVAL: "1"

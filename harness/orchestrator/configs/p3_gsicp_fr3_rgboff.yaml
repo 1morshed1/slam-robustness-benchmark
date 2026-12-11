@@ -1,0 +1,27 @@
+# Mechanism ablation (docs/gsicp-fr3-mechanism-task.md): p3_gsicp_fr3_gauss with the mapper's
+# RGB loss zeroed. Same 60-run design and realisations; compare against that store.
+# Run with: --idle-baseline-s 10 --shuffle 20261028 --store store/p3_gsicp_fr3_rgboff.sqlite
+#           --out-root runs/p3_gsicp_fr3_rgboff
+
+hardware_tier: office_rig
+
+systems:
+  - gs_icp_slam_rgboff
+
+sequences:
+  - [tum, rgbd_dataset_freiburg3_long_office_household, rgbd]
+
+corruptions:
+  - gaussian-noise
+severities: [3, 5]
+repeats: 20
+corruption_variants: 5
+power_modes: [default]
+include_clean_control: true
+
+cpu_threads:
+  gs_icp_slam_rgboff: 16
+
+container_env:
+  gs_icp_slam_rgboff:
+    GSICP_SKIP_EVAL: "1"

@@ -1,0 +1,27 @@
+# Mediator test (docs/gsicp-fr3-mechanism-task.md, update D): default GS-ICP with residual
+# logging; 20 clean + 20 gaussian sev 5, same 5 realisations as p3_gsicp_fr3_gauss.
+# Run with: --idle-baseline-s 10 --shuffle 20261029 --store store/p3_gsicp_fr3_mechlog.sqlite
+#           --out-root runs/p3_gsicp_fr3_mechlog
+
+hardware_tier: office_rig
+
+systems:
+  - gs_icp_slam_mechlog
+
+sequences:
+  - [tum, rgbd_dataset_freiburg3_long_office_household, rgbd]
+
+corruptions:
+  - gaussian-noise
+severities: [5]
+repeats: 20
+corruption_variants: 5
+power_modes: [default]
+include_clean_control: true
+
+cpu_threads:
+  gs_icp_slam_mechlog: 16
+
+container_env:
+  gs_icp_slam_mechlog:
+    GSICP_SKIP_EVAL: "1"

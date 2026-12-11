@@ -1,0 +1,27 @@
+# GS-ICP clean drift tail (AUTONOMY §3 task 4). p2_clean + p2_clean_multiseq gave 4/50
+# drift outliers on clean runs; 20 more repeats per sequence (60 runs, 110 pooled) tighten
+# the tail estimate and its τ-sensitivity. Separate store; pooled at analysis.
+# Idle-gated like the energy runs: contention could change GS-ICP FPS and hence drift.
+# Run with: --wait-gpu --idle-baseline-s 10 --store store/p2_gsicp_drift.sqlite --out-root runs/p2_gsicp_drift
+
+hardware_tier: office_rig
+
+systems:
+  - gs_icp_slam
+
+sequences:
+  - [tum, rgbd_dataset_freiburg1_desk, rgbd]
+  - [tum, rgbd_dataset_freiburg2_xyz, rgbd]
+  - [tum, rgbd_dataset_freiburg3_long_office_household, rgbd]
+
+corruptions: []
+repeats: 20
+power_modes: [default]
+include_clean_control: true
+
+cpu_threads:
+  gs_icp_slam: 16
+
+container_env:
+  gs_icp_slam:
+    GSICP_SKIP_EVAL: "1"

@@ -1,0 +1,19 @@
+# data + outputs — never commit (tens–hundreds of GiB, plan §4A disk pressure)
+/datasets/
+/datasets_corrupted/
+/runs/
+/logs/
+/wandb/
+store/*.sqlite
+store/*.parquet
+*.npz
+.venv/
+containers/**/rootfs/
+containers/**/*.tar
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+venv/

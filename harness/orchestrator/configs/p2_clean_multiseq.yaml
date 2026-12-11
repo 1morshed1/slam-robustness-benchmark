@@ -1,0 +1,37 @@
+# P2 clean baseline — MULTI-SEQUENCE extension (office rig).
+# Extends p2_clean.yaml (fr1/desk only) to 3 TUM RGB-D sequences so the clean-baseline
+# Pareto is not a single-sequence artifact. Same 3 P0-passed systems, ×10, eval-free energy.
+#
+# Energy here is nvidia-smi GPU-1 rail only (context, NOT edge energy — plan §4A, contract #6).
+# Run with: --wait-gpu --idle-baseline-s 10 --store store/p2_clean_multiseq.sqlite \
+#           --out-root runs/p2_clean_multiseq
+#
+# CRITICAL: each TUM sequence has DIFFERENT camera intrinsics (fr1/fr2/fr3 calibration differ).
+# Every system must use the per-sequence calibration (ORB TUM1/2/3.yaml; GS-ICP `--seq`;
+# Photo-SLAM per-sequence camera config). Wrong intrinsics => garbage ATE that still "converges".
+# Verify the adapter selects calibration from the sequence before trusting any number.
+
+hardware_tier: office_rig
+
+systems:
+  - orb_slam3
+  - photo_slam
+  - gs_icp_slam
+
+sequences:
+  - [tum, rgbd_dataset_freiburg1_desk, rgbd]
+  - [tum, rgbd_dataset_freiburg2_xyz, rgbd]
+  - [tum, rgbd_dataset_freiburg3_long_office_household, rgbd]
+
+corruptions: []
+repeats: 10
+power_modes: [default]
+include_clean_control: true
+
+cpu_threads:
+  gs_icp_slam: 16
+
+# Energy windows must hold SLAM only (GS-ICP otherwise renders all frames + LPIPS before exit).
+container_env:
+  gs_icp_slam:
+    GSICP_SKIP_EVAL: "1"
